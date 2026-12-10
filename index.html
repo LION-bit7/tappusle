@@ -45,8 +45,21 @@
       z-index: 50;
     }
   </style>
+  </style>
+  <!-- Adsgram SDK -->
+  <script src="https://sad.adsgram.ai/js/sad.min.js"></script>
+  <script>
+    const AdController = window.Adsgram.init({ blockId: "64753" });
+  </script>
 </head>
 <body class="flex flex-col items-center justify-between min-h-screen px-4 py-3">
+  <!-- Adsgram tugmasi -->
+  <div style="position: fixed; bottom: 90px; left: 50%; transform: translateX(-50%); z-index: 1000;">
+    <button id="watchAdBtn" onclick="showRewardedAd()" style="padding: 14px 28px; font-size: 16px; font-weight: 700; background: linear-gradient(135deg, #28a745, #20c997); color: white; border: none; border-radius: 15px; cursor: pointer; box-shadow: 0 4px 15px rgba(40,167,69,0.4);">
+      📺 Reklama +500 Coin
+    </button>
+   </div>
+  <div class="w-full max-w-md flex flex-col flex-1 justify-between">
   <div class="w-full max-w-md flex flex-col flex-1 justify-between">
     <!-- Top Bar -->
     <header class="flex items-center justify-between bg-slate-900/70 border border-slate-800 rounded-2xl px-4 py-2.5 backdrop-blur">
@@ -568,6 +581,36 @@
     } catch (e) {}
 
     renderUI();
+     renderUI();
+
+    function showRewardedAd() {
+      const btn = document.getElementById('watchAdBtn');
+      if (btn) {
+        btn.disabled = true;
+        btn.innerText = '⏳ Yuklanmoqda...';
+      }
+      
+      AdController.show().then((result) => {
+        if (result.done) {
+          state.coins += 500;
+          saveState();
+          renderUI();
+          alert('🎉 +500 Coin qo\'shildi!');
+        } else {
+          alert('⚠️ Reklamani oxirigacha ko\'ring');
+        }
+        if (btn) {
+          btn.disabled = false;
+          btn.innerText = '📺 Reklama +500 Coin';
+        }
+      }).catch(() => {
+        alert('❌ Reklama yuklanmadi');
+        if (btn) {
+          btn.disabled = false;
+          btn.innerText = '📺 Reklama +500 Coin';
+        }
+      });
+    }
   </script>
 </body>
 </html>
