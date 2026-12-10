@@ -6,7 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>TapPulse — Global Telegram Mini App</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <style>
+ <script src="https://sad.adsgram.ai/js/adsgram.v1.js"></script>
+<style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
     body {
@@ -569,5 +570,34 @@
 
     renderUI();
   </script>
+<button id="watch-ad-btn" class="mt-4 px-6 py-3 bg-cyan-600 hover:bg-cyan-500 text-white font-bold rounded-xl shadow-lg">Reklama +500 Coin</button>
+
+<script>
+  window.addEventListener('load', () => {
+    const adController = window.Adsgram.init({ blockId: '64753' });
+
+    const btn = document.getElementById('watch-ad-btn');
+    btn.addEventListener('click', () => {
+      btn.disabled = true;
+      btn.innerText = 'Yuklanmoqda...';
+
+      adController.show().then((result) => {
+        if (result.done) {
+          state.coins += 500;
+          saveState();
+          renderUI();
+          alert('🎉 Tabriklaymiz! +500 Coin qoʻshildi!');
+        } else {
+          alert('Reklamani oxirigacha koʻrmadingiz.');
+        }
+      }).catch(() => {
+        alert('❌ Reklama yuklanmadi');
+      }).finally(() => {
+        btn.disabled = false;
+        btn.innerText = 'Reklama +500 Coin';
+      });
+    });
+  });
+</script>
 </body>
 </html>
